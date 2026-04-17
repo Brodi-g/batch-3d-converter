@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batch 3D Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Batch 3D Converter</h1>
+        <p class="subtitle">
+          OBJ/MTL (with textures in subfolders), FBX, GLTF/GLB, STL → GLB or GLTF
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="row">
+          <label>Source folder</label>
+          <div class="field">
+            <input type="text" id="srcPath" readonly placeholder="Choose the folder to scan…" />
+            <button type="button" id="btnSrc">Browse…</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Output folder</label>
+          <div class="field">
+            <input type="text" id="outPath" readonly placeholder="Where to save converted files…" />
+            <button type="button" id="btnOut">Browse…</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Output format</label>
+          <select id="format">
+            <option value="glb" selected>GLB (binary, recommended)</option>
+            <option value="gltf">GLTF (JSON + embedded buffer)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <button type="button" id="btnScan" disabled>Scan folder</button>
+          <button type="button" id="btnSelectAll" disabled>Select all</button>
+          <button type="button" id="btnClear" disabled>Deselect all</button>
+          <span id="count" class="muted"></span>
+        </div>
+        <div id="fileList" class="file-list"></div>
+      </section>
+
+      <section class="panel">
+        <button type="button" id="btnConvert" class="primary" disabled>Convert selected</button>
+        <button type="button" id="btnOpenOut" class="ghost" disabled>Open output folder</button>
+      </section>
+
+      <section class="log-panel">
+        <label>Log</label>
+        <pre id="log"></pre>
+      </section>
+
+      <footer class="credits">
+        Made by <a href="https://nyxia.it" target="_blank" rel="noopener noreferrer">Nyxia</a>
+        &mdash; <a href="https://nyxia.it" target="_blank" rel="noopener noreferrer">nyxia.it</a>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

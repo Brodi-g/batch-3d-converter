@@ -1,0 +1,96 @@
+{
+  "name": "batch-3d-converter",
+  "version": "1.0.0",
+  "description": "Batch convert 3D models (OBJ/MTL, FBX, GLTF, STL) to GLB and other formats",
+  "main": "dist/main.js",
+  "author": "Nyxia <https://nyxia.it>",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev:linux": "bash scripts/run-linux.sh",
+    "pack": "npm run build && electron-builder --dir --publish never -c.directories.output=release/unpacked",
+    "dist": "npm run dist:all",
+    "dist:all": "npm run build && electron-builder --win --publish never -c.directories.output=release/windows && electron-builder --linux --publish never -c.directories.output=release/linux",
+    "dist:win": "npm run build && electron-builder --win --publish never -c.directories.output=release/windows",
+    "dist:linux": "npm run build && electron-builder --linux --publish never -c.directories.output=release/linux",
+    "dist:linux:appimage": "npm run build && electron-builder --linux AppImage --publish never -c.directories.output=release/linux",
+    "dist:linux:dir": "npm run build && electron-builder --linux dir --publish never -c.directories.output=release/linux"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/three": "^0.183.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.1.1",
+    "@gltf-transform/extensions": "^4.1.1",
+    "obj2gltf": "^3.1.6",
+    "three": "^0.171.0"
+  },
+  "build": {
+    "appId": "com.batch3d.converter",
+    "productName": "Batch 3D Converter",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "executableName": "batch-3d-converter",
+      "category": "Graphics",
+      "synopsis": "Batch convert 3D models to GLB/GLTF",
+      "description": "Scans a folder (including subfolders) for OBJ, FBX, GLTF, GLB, and STL files and converts them to GLB or GLTF with automatic texture resolution.",
+      "maintainer": "Nyxia <https://nyxia.it>",
+      "vendor": "Nyxia",
+      "desktop": {
+        "Name": "Batch 3D Converter",
+        "Comment": "Batch convert 3D models to GLB/GLTF",
+        "Keywords": "3D;glTF;GLB;OBJ;FBX;convert;"
+      },
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "pacman",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.xz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
